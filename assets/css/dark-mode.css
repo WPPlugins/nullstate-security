@@ -1,0 +1,339 @@
+/* ============================================================
+   NullState Security™ – Admin UI styles
+   Dark mode, tooltips, notification center, responsive tweaks.
+   ============================================================ */
+
+/* ------------------------------------------------------------------
+ * Dark mode – CSS variables + overrides for the Tailwind-based UI.
+ * Activated by adding `nullstatesecurity-dark-mode` to <body>.
+ * ------------------------------------------------------------------ */
+.nullstatesecurity-dark-mode {
+    --nullstatesecurity-bg: #111827;            /* gray-900 */
+    --nullstatesecurity-surface: #1f2937;       /* gray-800 */
+    --nullstatesecurity-surface-2: #374151;     /* gray-700 */
+    --nullstatesecurity-border: #4b5563;        /* gray-600 */
+    --nullstatesecurity-text: #e5e7eb;          /* gray-200 */
+    --nullstatesecurity-text-muted: #9ca3af;    /* gray-400 */
+}
+
+/* Page background + text */
+body.nullstatesecurity-dark-mode {
+    background: var(--nullstatesecurity-bg);
+    color: var(--nullstatesecurity-text);
+}
+
+body.nullstatesecurity-dark-mode #wpcontent,
+body.nullstatesecurity-dark-mode #wpbody-content {
+    background: var(--nullstatesecurity-bg);
+}
+
+body.nullstatesecurity-dark-mode #wpbody-content .wrap {
+    background: transparent;
+}
+
+/* Cards / containers */
+body.nullstatesecurity-dark-mode .bg-white,
+body.nullstatesecurity-dark-mode .bg-gray-50 {
+    background-color: var(--nullstatesecurity-surface) !important;
+    border-color: var(--nullstatesecurity-border) !important;
+}
+
+body.nullstatesecurity-dark-mode .bg-gray-100 { background-color: var(--nullstatesecurity-surface-2) !important; }
+body.nullstatesecurity-dark-mode .bg-gray-200 { background-color: var(--nullstatesecurity-surface-2) !important; }
+body.nullstatesecurity-dark-mode .bg-gray-300 { background-color: #6b7280 !important; }
+
+/* Text */
+body.nullstatesecurity-dark-mode .text-gray-900,
+body.nullstatesecurity-dark-mode .text-gray-800,
+body.nullstatesecurity-dark-mode .text-gray-700,
+body.nullstatesecurity-dark-mode .text-gray-600 { color: var(--nullstatesecurity-text) !important; }
+body.nullstatesecurity-dark-mode .text-gray-500,
+body.nullstatesecurity-dark-mode .text-gray-400,
+body.nullstatesecurity-dark-mode .text-gray-300 { color: var(--nullstatesecurity-text-muted) !important; }
+
+/* Borders + dividers */
+body.nullstatesecurity-dark-mode .border-gray-200,
+body.nullstatesecurity-dark-mode .border-gray-100,
+body.nullstatesecurity-dark-mode .divide-gray-200 > *,
+body.nullstatesecurity-dark-mode .border-t,
+body.nullstatesecurity-dark-mode .border-b { border-color: var(--nullstatesecurity-border) !important; }
+
+/* Tables */
+body.nullstatesecurity-dark-mode .min-w-full thead,
+body.nullstatesecurity-dark-mode table thead { background-color: var(--nullstatesecurity-surface-2) !important; }
+body.nullstatesecurity-dark-mode table tbody tr:hover { background-color: rgba(255, 255, 255, 0.04) !important; }
+
+/* Inputs */
+body.nullstatesecurity-dark-mode input[type="text"],
+body.nullstatesecurity-dark-mode input[type="number"],
+body.nullstatesecurity-dark-mode input[type="email"],
+body.nullstatesecurity-dark-mode input[type="url"],
+body.nullstatesecurity-dark-mode select,
+body.nullstatesecurity-dark-mode textarea {
+    background-color: var(--nullstatesecurity-bg) !important;
+    border-color: var(--nullstatesecurity-border) !important;
+    color: var(--nullstatesecurity-text) !important;
+}
+
+/* Buttons with default/light backgrounds */
+body.nullstatesecurity-dark-mode .button,
+body.nullstatesecurity-dark-mode .bg-gray-50.border,
+body.nullstatesecurity-dark-mode .bg-gray-200 { background-color: var(--nullstatesecurity-surface-2) !important; color: var(--nullstatesecurity-text) !important; }
+
+/* Code blocks / pre */
+body.nullstatesecurity-dark-mode pre,
+body.nullstatesecurity-dark-mode .bg-gray-900 { background-color: #0b1220 !important; }
+body.nullstatesecurity-dark-mode code { background-color: var(--nullstatesecurity-surface-2) !important; }
+
+/* Notice boxes stay legible */
+body.nullstatesecurity-dark-mode .notice { background: var(--nullstatesecurity-surface) !important; border-color: var(--nullstatesecurity-border) !important; color: var(--nullstatesecurity-text) !important; }
+
+/* ------------------------------------------------------------------
+ * Tooltips (pure CSS, data-tooltip + optional data-link)
+ * ------------------------------------------------------------------ */
+.nullstatesecurity-tooltip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 4px;
+    color: #6b7280;
+    cursor: help;
+    vertical-align: middle;
+}
+.nullstatesecurity-tooltip .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+.nullstatesecurity-tooltip .nullstatesecurity-tooltip-text {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    z-index: 100000;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    width: 260px;
+    max-width: 80vw;
+    padding: 10px 12px;
+    background: #111827;
+    color: #e5e7eb;
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 400;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    pointer-events: none;
+    text-align: left;
+}
+.nullstatesecurity-tooltip .nullstatesecurity-tooltip-text a {
+    color: #93c5fd;
+    text-decoration: underline;
+}
+.nullstatesecurity-tooltip:hover .nullstatesecurity-tooltip-text,
+.nullstatesecurity-tooltip:focus .nullstatesecurity-tooltip-text,
+.nullstatesecurity-tooltip.nullstatesecurity-tooltip-open .nullstatesecurity-tooltip-text {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+body.nullstatesecurity-dark-mode .nullstatesecurity-tooltip .nullstatesecurity-tooltip-text {
+    background: #f9fafb;
+    color: #111827;
+}
+body.nullstatesecurity-dark-mode .nullstatesecurity-tooltip .nullstatesecurity-tooltip-text a { color: #1d4ed8; }
+
+/* ------------------------------------------------------------------
+ * Notification center (admin bar bell + dropdown)
+ * ------------------------------------------------------------------ */
+#wp-admin-bar-nullstatesecurity-notifications .ab-item {
+    display: flex;
+    align-items: center;
+}
+.nullstatesecurity-ntf-bell {
+    position: relative;
+    font-family: dashicons;
+    font-size: 20px;
+    line-height: 28px;
+    color: #c3c4c7;
+    -webkit-font-smoothing: antialiased;
+}
+.nullstatesecurity-ntf-badge {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 9999px;
+    background: #d63638;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+}
+
+.nullstatesecurity-ntf-dropdown {
+    position: fixed;
+    top: 32px;
+    right: 8px;
+    z-index: 99999;
+    width: 340px;
+    max-width: calc(100vw - 24px);
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+@media screen and (max-width: 782px) {
+    .nullstatesecurity-ntf-dropdown { top: 46px; right: 4px; }
+}
+.nullstatesecurity-ntf-dropdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #f3f4f6;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 13px;
+    font-weight: 600;
+    color: #111827;
+}
+.nullstatesecurity-ntf-dropdown-header button {
+    border: none;
+    background: none;
+    color: #4f46e5;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+.nullstatesecurity-ntf-dropdown-list {
+    max-height: 380px;
+    overflow-y: auto;
+}
+.nullstatesecurity-ntf-empty {
+    padding: 24px 14px;
+    text-align: center;
+    font-size: 13px;
+    color: #6b7280;
+}
+.nullstatesecurity-ntf-item {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f3f4f6;
+    cursor: pointer;
+}
+.nullstatesecurity-ntf-item:last-child { border-bottom: none; }
+.nullstatesecurity-ntf-item.nullstatesecurity-ntf-unread { background: #eef2ff; }
+.nullstatesecurity-ntf-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111827;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.nullstatesecurity-ntf-title::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.nullstatesecurity-ntf-info .nullstatesecurity-ntf-title::before { background: #3b82f6; }
+.nullstatesecurity-ntf-success .nullstatesecurity-ntf-title::before { background: #22c55e; }
+.nullstatesecurity-ntf-warning .nullstatesecurity-ntf-title::before { background: #f59e0b; }
+.nullstatesecurity-ntf-error .nullstatesecurity-ntf-title::before { background: #ef4444; }
+.nullstatesecurity-ntf-msg {
+    font-size: 12px;
+    color: #4b5563;
+    margin: 3px 0 0 14px;
+}
+.nullstatesecurity-ntf-time {
+    font-size: 11px;
+    color: #9ca3af;
+    margin: 4px 0 0 14px;
+}
+.nullstatesecurity-ntf-time a { color: #4f46e5; text-decoration: underline; }
+
+body.nullstatesecurity-dark-mode .nullstatesecurity-ntf-dropdown { background: var(--nullstatesecurity-surface); border-color: var(--nullstatesecurity-border); }
+body.nullstatesecurity-dark-mode .nullstatesecurity-ntf-dropdown-header { background: var(--nullstatesecurity-surface-2); border-color: var(--nullstatesecurity-border); color: var(--nullstatesecurity-text); }
+body.nullstatesecurity-dark-mode .nullstatesecurity-ntf-item { border-color: var(--nullstatesecurity-border); }
+body.nullstatesecurity-dark-mode .nullstatesecurity-ntf-item.nullstatesecurity-ntf-unread { background: rgba(79, 70, 229, 0.15); }
+body.nullstatesecurity-dark-mode .nullstatesecurity-ntf-title,
+body.nullstatesecurity-dark-mode .nullstatesecurity-ntf-msg { color: var(--nullstatesecurity-text); }
+
+/* ------------------------------------------------------------------
+ * Dark mode toggle (admin bar)
+ * ------------------------------------------------------------------ */
+#wp-admin-bar-nullstatesecurity-dark-mode .ab-item {
+    cursor: pointer;
+    user-select: none;
+}
+#wp-admin-bar-nullstatesecurity-dark-mode .dashicons {
+    font-family: dashicons;
+    font-size: 18px;
+    line-height: 32px;
+}
+
+/* ------------------------------------------------------------------
+ * Mobile responsiveness tweaks
+ * ------------------------------------------------------------------ */
+@media screen and (max-width: 782px) {
+    /* Stack stat cards */
+    body.admin-color-fresh #wpbody-content .grid.grid-cols-1 {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Full-width form inputs + wrapped filter bars */
+    #wpbody-content input[type="text"],
+    #wpbody-content input[type="number"],
+    #wpbody-content input[type="email"],
+    #wpbody-content input[type="url"],
+    #wpbody-content select,
+    #wpbody-content textarea {
+        max-width: 100% !important;
+    }
+
+    #wpbody-content .flex.flex-wrap,
+    #wpbody-content .flex-wrap {
+        flex-wrap: wrap !important;
+    }
+
+    #wpbody-content .flex.gap-2,
+    #wpbody-content .flex.gap-3,
+    #wpbody-content .flex.gap-4 {
+        flex-wrap: wrap;
+    }
+
+    /* Charts */
+    .nullstatesecurity-chart-card { padding: 16px !important; }
+    .nullstatesecurity-chart-wrap { height: 220px !important; }
+}
+
+/* ------------------------------------------------------------------
+ * Dashboard – chart cards + score gauge
+ * ------------------------------------------------------------------ */
+.nullstatesecurity-chart-wrap {
+    position: relative;
+    height: 260px;
+}
+.nullstatesecurity-score-ring {
+    position: relative;
+    display: inline-block;
+}
+.nullstatesecurity-score-ring svg {
+    transform: rotate(-90deg);
+}
+.nullstatesecurity-score-ring .nullstatesecurity-score-value {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+body.nullstatesecurity-dark-mode .nullstatesecurity-score-value { color: var(--nullstatesecurity-text); }

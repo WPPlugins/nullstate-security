@@ -1,0 +1,173 @@
+/**
+ * Tailwind v4 Preflight Fix for WordPress Admin
+ *
+ * Tailwind v4's preflight resets form elements, buttons, links, and tables.
+ * These rules restore WordPress admin styling on NullState Security pages.
+ *
+ * IMPORTANT: Tailwind's browser build injects its preflight at runtime, so it
+ * lands AFTER this stylesheet in the cascade. To win, these rules use
+ * !important and target ALL WordPress admin button/link variants.
+ *
+ * All rules are scoped to body.nullstatesecurity-admin-page, which is only
+ * added to NullState Security admin screens.
+ */
+
+/* ------------------------------------------------------------------
+ * Base reset restoration – inherit font but NOT color
+ * ------------------------------------------------------------------ */
+body.nullstatesecurity-admin-page button,
+body.nullstatesecurity-admin-page input,
+body.nullstatesecurity-admin-page select,
+body.nullstatesecurity-admin-page textarea {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+/* ------------------------------------------------------------------
+ * WordPress buttons – restore default state colors
+ * ------------------------------------------------------------------ */
+body.nullstatesecurity-admin-page .button,
+body.nullstatesecurity-admin-page .button-secondary,
+body.nullstatesecurity-admin-page button:not([class*="bg-"]):not([class*="text-"]):not(.button-link):not(.notice-dismiss) {
+    background-color: #f6f7f7 !important;
+    border: 1px solid #2271b1 !important;
+    color: #2271b1 !important;
+    padding: 4px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 2.15384615;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body.nullstatesecurity-admin-page .button:hover,
+body.nullstatesecurity-admin-page .button-secondary:hover,
+body.nullstatesecurity-admin-page button:not([class*="bg-"]):not([class*="text-"]):not(.button-link):not(.notice-dismiss):hover {
+    background-color: #f0f0f1 !important;
+    border-color: #0a4b78 !important;
+    color: #0a4b78 !important;
+}
+
+body.nullstatesecurity-admin-page .button-primary,
+body.nullstatesecurity-admin-page input[type="submit"].button-primary {
+    background-color: #2271b1 !important;
+    border-color: #2271b1 !important;
+    color: #fff !important;
+    padding: 4px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 2.15384615;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body.nullstatesecurity-admin-page .button-primary:hover {
+    background-color: #135e96 !important;
+    border-color: #135e96 !important;
+}
+
+/* Link-style buttons */
+body.nullstatesecurity-admin-page .button-link,
+body.nullstatesecurity-admin-page .button-link-delete,
+body.nullstatesecurity-admin-page .notice-dismiss {
+    color: #2271b1 !important;
+    background: transparent !important;
+    border: 0 !important;
+    cursor: pointer;
+}
+
+body.nullstatesecurity-admin-page .button-link-delete,
+body.nullstatesecurity-admin-page .notice-dismiss {
+    color: #b32d2e !important;
+}
+
+/* Page title action (+ Add New) */
+body.nullstatesecurity-admin-page .page-title-action {
+    color: #2271b1 !important;
+    border: 1px solid #2271b1 !important;
+    background: #f6f7f7 !important;
+    padding: 4px 8px;
+    border-radius: 3px;
+    text-decoration: none;
+}
+
+/* ------------------------------------------------------------------
+ * General links inside plugin pages
+ * ------------------------------------------------------------------ */
+body.nullstatesecurity-admin-page a:not(.button):not(.button-primary):not(.button-secondary):not([class*="text-"]):not([class*="bg-"]):not(.nullstatesecurity-tooltip) {
+    color: #2271b1;
+}
+
+body.nullstatesecurity-admin-page a:not(.button):not(.button-primary):not(.button-secondary):not([class*="text-"]):not([class*="bg-"]):not(.nullstatesecurity-tooltip):hover {
+    color: #135e96;
+}
+
+/* ------------------------------------------------------------------
+ * Admin bar – restore its dark-theme colors
+ * ------------------------------------------------------------------ */
+body.nullstatesecurity-admin-page #wpadminbar a,
+body.nullstatesecurity-admin-page #wpadminbar .ab-item,
+body.nullstatesecurity-admin-page #wp-admin-bar a,
+body.nullstatesecurity-admin-page #wp-admin-bar .ab-item {
+    color: #c3c4c7 !important;
+}
+
+body.nullstatesecurity-admin-page #wpadminbar a:hover,
+body.nullstatesecurity-admin-page #wpadminbar .ab-item:hover,
+body.nullstatesecurity-admin-page #wp-admin-bar a:hover,
+body.nullstatesecurity-admin-page #wp-admin-bar .ab-item:hover,
+body.nullstatesecurity-admin-page #wpadminbar .ab-item:focus,
+body.nullstatesecurity-admin-page #wp-admin-bar .ab-item:focus {
+    color: #72aee6 !important;
+}
+
+/* Admin bar top-level items keep their inherited white-ish color */
+body.nullstatesecurity-admin-page #wpadminbar > #wp-toolbar > ul > li > .ab-item,
+body.nullstatesecurity-admin-page #wp-admin-bar > #wp-toolbar > ul > li > .ab-item {
+    color: #f0f0f1 !important;
+}
+
+body.nullstatesecurity-admin-page #wpadminbar > #wp-toolbar > ul > li:hover > .ab-item,
+body.nullstatesecurity-admin-page #wp-admin-bar > #wp-toolbar > ul > li:hover > .ab-item {
+    color: #72aee6 !important;
+}
+
+/* ------------------------------------------------------------------
+ * Screen meta (Screen Options / Help tabs)
+ * ------------------------------------------------------------------ */
+body.nullstatesecurity-admin-page #screen-meta-links .show-settings,
+body.nullstatesecurity-admin-page .screen-reader-shortcut,
+body.nullstatesecurity-admin-page .screen-options-link-wrap a {
+    color: #2271b1 !important;
+}
+
+/* ------------------------------------------------------------------
+ * Form inputs – keep WP focus outline
+ * ------------------------------------------------------------------ */
+body.nullstatesecurity-admin-page input:focus,
+body.nullstatesecurity-admin-page select:focus,
+body.nullstatesecurity-admin-page textarea:focus {
+    outline: 2px solid #2271b1;
+    outline-offset: 0;
+}
+
+/* ------------------------------------------------------------------
+ * Headings inside the plugin wrap – restore WP margins
+ * ------------------------------------------------------------------ */
+body.nullstatesecurity-admin-page .wrap h1,
+body.nullstatesecurity-admin-page .wrap h2,
+body.nullstatesecurity-admin-page .wrap h3 {
+    margin: 0.67em 0;
+    font-weight: 600;
+}
+
+/* ------------------------------------------------------------------
+ * Dashicons – restore display
+ * ------------------------------------------------------------------ */
+body.nullstatesecurity-admin-page .dashicons {
+    display: inline-block;
+    vertical-align: middle;
+}
