@@ -7,7 +7,7 @@
  * network-wide site options and read back on every subsite. All other
  * settings remain per-site.
  *
- * A network admin page (Network Admin → NullState Security™) mirrors the
+ * A network admin page (Network Admin → NullState WebGuard) mirrors the
  * IP/Country settings.
  *
  * @package NullStateSecurity
@@ -115,8 +115,8 @@ class NULLSTATESECURITY_Multisite {
 	 */
 	public static function register_network_menu() {
 		add_menu_page(
-			__( 'NullState Security™', 'nullstate-security' ),
-			__( 'NullState Security™', 'nullstate-security' ),
+			__( 'NullState WebGuard', 'nullstate-security' ),
+			__( 'NullState WebGuard', 'nullstate-security' ),
 			'manage_network_options',
 			'nullstatesecurity-network',
 			array( __CLASS__, 'render_network_page' ),
@@ -145,7 +145,7 @@ class NULLSTATESECURITY_Multisite {
 				<div class="flex items-center mb-6 bg-white p-6 rounded-lg shadow-xs border border-gray-200">
 					<span class="dashicons dashicons-shield text-indigo-600 mr-4" style="font-size:48px;width:48px;height:48px;"></span>
 					<div>
-						<h1 class="text-2xl font-extrabold text-gray-900"><?php esc_html_e( 'NullState Security™ – Network Settings', 'nullstate-security' ); ?></h1>
+						<h1 class="text-2xl font-extrabold text-gray-900"><?php esc_html_e( 'NullState WebGuard – Network Settings', 'nullstate-security' ); ?></h1>
 						<p class="text-sm text-gray-500"><?php esc_html_e( 'Firewall settings shared across the entire network.', 'nullstate-security' ); ?></p>
 					</div>
 				</div>

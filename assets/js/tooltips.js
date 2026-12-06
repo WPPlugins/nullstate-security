@@ -1,5 +1,5 @@
 /**
- * NullState Security™ – Tooltips.
+ * NullState WebGuard – Tooltips.
  *
  * Any element with the class `nullstatesecurity-tooltip` and a `data-tooltip` attribute
  * shows its explanation on hover (desktop) or tap (touch devices).

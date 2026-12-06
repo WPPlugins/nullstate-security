@@ -56,7 +56,7 @@ class NULLSTATESECURITY_Core_Hardening {
         $htaccess   = trailingslashit( $upload_dir['basedir'] ) . '.htaccess';
 
         if ( ! file_exists( $htaccess ) ) {
-            $rules  = "# NullState Security™ - Block PHP Execution\n";
+            $rules  = "# NullState WebGuard - Block PHP Execution\n";
             $rules .= "<FilesMatch \"\.(php|php5|phtml|phar)$\">\n";
             $rules .= "    Order Deny,Allow\n";
             $rules .= "    Deny from all\n";

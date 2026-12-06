@@ -28,7 +28,7 @@ class NULLSTATESECURITY_Admin_Dashboard {
     }
 
     /**
-     * Small, non-intrusive footer link shown only on NullState Security™
+     * Small, non-intrusive footer link shown only on NullState WebGuard
      * admin pages.
      *
      * @return void
@@ -39,7 +39,7 @@ class NULLSTATESECURITY_Admin_Dashboard {
             return;
         }
         echo '<div style="text-align:center;padding:15px 0 5px;font-size:12px;color:#999;border-top:1px solid #eee;margin-top:20px;">';
-        echo 'NullState Security™ – <a href="' . esc_url( 'https://nullstatesecurity.net/' ) . '" target="_blank" rel="noopener" style="color:#2271b1;text-decoration:none;">' . esc_html__( 'Discover advanced security solutions', 'nullstate-security' ) . '</a> | <a href="' . esc_url( 'mailto:support@nullstatesecurity.net' ) . '" style="color:#2271b1;text-decoration:none;">' . esc_html__( 'Support', 'nullstate-security' ) . '</a>';
+        echo 'NullState WebGuard | <a href="' . esc_url( 'mailto:support@nullstatesecurity.net' ) . '" style="color:#2271b1;text-decoration:none;">' . esc_html__( 'Support', 'nullstate-security' ) . '</a>';
         echo '</div>';
     }
 
@@ -61,8 +61,7 @@ class NULLSTATESECURITY_Admin_Dashboard {
         <div class="notice notice-info is-dismissible nullstatesecurity-dismiss-notice" data-nullstatesecurity-meta="nullstatesecurity_dismiss_notice">
             <p>
                 <strong>🔐 <?php esc_html_e( 'Strengthen your security posture.', 'nullstate-security' ); ?></strong>
-                <?php esc_html_e( 'NullState Security offers advanced solutions, priority support, and enterprise-grade threat intelligence.', 'nullstate-security' ); ?>
-                <a href="<?php echo esc_url( 'https://nullstatesecurity.net/' ); ?>" target="_blank" rel="noopener" class="button button-primary" style="margin-left:8px;"><?php esc_html_e( 'Learn more', 'nullstate-security' ); ?></a>
+                <?php esc_html_e( 'Your site is protected by NullState WebGuard.', 'nullstate-security' ); ?>
             </p>
         </div>
         <?php
@@ -192,7 +191,7 @@ class NULLSTATESECURITY_Admin_Dashboard {
 
     /**
      * Add the plugin's admin page class so the Tailwind v4 admin style
-     * fixes only apply to NullState Security™ screens.
+     * fixes only apply to NullState WebGuard screens.
      *
      * @param string $classes Existing body classes.
      * @return string
@@ -240,7 +239,7 @@ class NULLSTATESECURITY_Admin_Dashboard {
     public static function enqueue_admin_assets( $hook ) {
         $plugin_url = plugin_dir_url( dirname( __DIR__ ) ) . 'nullstate-security/';
     
-        // Only load Tailwind on NullState Security™ admin pages.
+        // Only load Tailwind on NullState WebGuard admin pages.
         $nullstatesecurity_pages = array(
             'toplevel_page_nullstatesecurity-dashboard',
             'nullstate-security_page_nullstatesecurity-scan',
@@ -296,8 +295,8 @@ class NULLSTATESECURITY_Admin_Dashboard {
 
     public static function register_admin_menu() {
         add_menu_page(
-            'NullState Security™',
-            'NullState Security™',
+            'NullState WebGuard',
+            'NullState WebGuard',
             'manage_options',
             'nullstatesecurity-dashboard',
             array( __CLASS__, 'render_dashboard_page' ),
@@ -523,7 +522,7 @@ class NULLSTATESECURITY_Admin_Dashboard {
                     <div class="flex items-center">
                         <span class="dashicons dashicons-shield text-indigo-600 mr-4" style="font-size:48px;width:48px;height:48px;"></span>
                         <div>
-                            <h1 class="text-2xl font-extrabold text-gray-900"><?php esc_html_e( 'NullState Security™ - Dashboard', 'nullstate-security' ); ?></h1>
+                            <h1 class="text-2xl font-extrabold text-gray-900"><?php esc_html_e( 'NullState WebGuard - Dashboard', 'nullstate-security' ); ?></h1>
                             <p class="text-sm text-gray-500"><?php esc_html_e( 'Security posture and system telemetry.', 'nullstate-security' ); ?></p>
                         </div>
                     </div>
@@ -533,7 +532,7 @@ class NULLSTATESECURITY_Admin_Dashboard {
 
                 <?php if ( isset( $_GET['onboarded'] ) ) : ?>
                     <div class="mb-4 p-4 rounded-md bg-green-50 text-green-800 border border-green-200">
-                        <p class="text-sm font-medium"><?php esc_html_e( 'Welcome! NullState Security™ is now protecting your site.', 'nullstate-security' ); ?></p>
+                        <p class="text-sm font-medium"><?php esc_html_e( 'Welcome! NullState WebGuard is now protecting your site.', 'nullstate-security' ); ?></p>
                     </div>
                 <?php endif; ?>
 
@@ -658,14 +657,11 @@ class NULLSTATESECURITY_Admin_Dashboard {
                     </div>
                 </div>
 
-                <!-- Fortify your defense -->
+                <!-- Support -->
                 <div class="bg-white p-6 rounded-lg shadow-xs border border-gray-200 mt-6">
-                    <h3 class="text-lg font-bold text-gray-900 mb-2">🔒 <?php esc_html_e( 'Fortify Your Defense', 'nullstate-security' ); ?></h3>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">🔒 <?php esc_html_e( 'Need help?', 'nullstate-security' ); ?></h3>
                     <p class="text-sm text-gray-600">
-                        <?php esc_html_e( 'Need an extra layer of security? NullState Security offers enterprise-grade solutions, 24/7 expert support, and advanced threat intelligence.', 'nullstate-security' ); ?>
-                    </p>
-                    <p class="text-sm text-gray-600 mt-2">
-                        <a href="https://nullstatesecurity.net/" target="_blank" rel="noopener" class="text-indigo-600 font-medium hover:underline"><?php esc_html_e( 'Explore our full security suite →', 'nullstate-security' ); ?></a>
+                        <?php esc_html_e( 'Contact support if you need help configuring WebGuard.', 'nullstate-security' ); ?>
                     </p>
                     <p class="text-xs text-gray-400 mt-2">
                         <?php esc_html_e( 'For support, contact us at', 'nullstate-security' ); ?>
@@ -1036,7 +1032,7 @@ class NULLSTATESECURITY_Admin_Dashboard {
                     <span class="dashicons dashicons-admin-generic text-indigo-600 mr-4" style="font-size:48px;width:48px;height:48px;"></span>
                     <div>
                         <h1 class="text-2xl font-extrabold text-gray-900">Settings</h1>
-                        <p class="text-sm text-gray-500">Configure NullState Security™ to match your security needs.</p>
+                        <p class="text-sm text-gray-500">Configure NullState WebGuard to match your security needs.</p>
                     </div>
                 </div>
 

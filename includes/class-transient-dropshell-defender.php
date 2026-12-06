@@ -44,7 +44,7 @@ class NULLSTATESECURITY_Transient_Dropshell_Defender {
                 status_header( 403 );
                 wp_die(
                     'Firewall: Transient drop-shell execution payload intercepted.',
-                    'NullState Security™',
+                    'NullState WebGuard',
                     array( 'response' => 403 )
                 );
             }

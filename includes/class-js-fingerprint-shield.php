@@ -56,7 +56,7 @@ class NULLSTATESECURITY_JS_Fingerprint_Shield {
                 status_header( 403 );
                 wp_die(
                     'Firewall: Browser fingerprinting payload or exfiltration attempt blocked.',
-                    'NullState Security™',
+                    'NullState WebGuard',
                     array( 'response' => 403 )
                 );
             }

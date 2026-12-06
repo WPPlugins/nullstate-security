@@ -1,16 +1,16 @@
-=== NullState Security™ ===
+=== NullState WebGuard ===
 Contributors: SalesPC
 Tags: security, firewall, malware, two-factor, scanner
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 3.4.7
+Stable tag: 3.4.8
 License: GPLv2 or later
 
 Short Description: Free WordPress security plugin – malware scanning, brute-force protection, two-factor authentication, and more.
 
 == Description ==
 
-NullState Security™ is a free WordPress security plugin with modular hardening, threat interception, forensic logging, a live traffic monitor (90-day retention), two-factor authentication (TOTP), and a vulnerability scanner.
+NullState WebGuard is a free WordPress security plugin with modular hardening, threat interception, forensic logging, a live traffic monitor (90-day retention), two-factor authentication (TOTP), and a vulnerability scanner.
 
 Key free features:
 
@@ -31,14 +31,11 @@ Key free features:
 * **Manual malware sweeps** – C2 trojan cleanup, JS dropshell removal, trojanized CSS stripping, fake dependency removal, transient drop-shell cleanup
 * **Security scorecard** – 0–100 score with actionable recommendations
 
-For advanced security solutions, enterprise-grade protection, and expert support,
-visit <a href="https://nullstatesecurity.net/">nullstatesecurity.net</a>.
-
 == Installation ==
 
 1. Upload the `nullstate-security` folder to `/wp-content/plugins/`
 2. Activate the plugin
-3. Go to NullState Security™ → Settings to configure
+3. Go to NullState WebGuard → Settings to configure
 4. Enable features you want to use
 
 == External Services ==
@@ -72,7 +69,20 @@ This plugin connects to the following external services:
    - When: During vulnerability scans
    - Terms: https://wordpress.org/about/privacy/
 
+5. **NullState WebGuard installation reporting (https://api.nullstatesecurity.net/index.php?route=wporg-install)** – Optional, disabled by default
+   - Purpose: Count active installations of the WordPress.org plugin
+   - Data sent: Site hostname, a random installation ID, and WebGuard version only
+   - When: Once after an administrator enables reporting in Settings → WebGuard Reporting, and once after each plugin version update; retries use the same UUID
+   - Disable: Turn off the setting at any time to stop future reports; reports already received by the service are not deleted
+   - No security events, visitor data, usernames, or license information are sent
+   - Privacy: https://nullstatesecurity.net/privacy/
+
 == Changelog ==
+
+= 3.4.8 =
+* Rebranded user-facing name to NullState WebGuard while preserving plugin slug, text domain, and stored keys
+* Added optional installation reporting, off by default, with a standalone consent and disable setting
+* Removed paid feature promotion from free plugin screens and readme
 
 = 3.4.6 =
 * All code prefixes renamed to the nullstatesecurity_ / NULLSTATESECURITY_ / nullstatesecurity- convention (options, transients, user meta, hooks, classes, constants, handles, slugs, nonces, CSS classes)
@@ -111,7 +121,7 @@ This plugin connects to the following external services:
 * IMPROVED: Notification center with bell icon and unread badge
 
 = 3.0.0 =
-* Rebranded from WP Sentinel Guard to NullState Security™
+* Rebranded from WP Sentinel Guard to NullState WebGuard
 * All code prefixes migrated: classes/constants (WPSG_ → NSS_), functions and hooks (wpsg_ → nss_), text domain (wp-sentinel-guard → nullstate-security)
 * Main plugin file renamed to nullstate-security.php; admin module files renamed to class-nss-*.php
 * All storage migrated from wpsg_* to nss_*: options, transients, user meta keys, JSON data files and data directories

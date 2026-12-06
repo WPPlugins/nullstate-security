@@ -1,5 +1,5 @@
 /**
- * NullState Security™ – Live Traffic Monitor admin script.
+ * NullState WebGuard – Live Traffic Monitor admin script.
  *
  * Polls the traffic AJAX endpoint every 5 seconds, renders the request
  * table with filters + pagination, and handles block-IP / details / clear /

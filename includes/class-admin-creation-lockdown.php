@@ -25,7 +25,7 @@ class NULLSTATESECURITY_Admin_Creation_Lockdown {
             if ( ! is_user_logged_in() || ! current_user_can( 'create_users' ) ) {
                 require_once( ABSPATH . 'wp-admin/includes/user.php' );
                 wp_delete_user( $user_id );
-                wp_die( 'Firewall: Unauthorized administrator creation blocked.', 'NullState Security™' );
+                wp_die( 'Firewall: Unauthorized administrator creation blocked.', 'NullState WebGuard' );
             }
         }
     }

@@ -29,7 +29,7 @@ class NULLSTATESECURITY_Support_Page {
     }
 
     /**
-     * Register the Support submenu page under the NullState Security™ menu.
+     * Register the Support submenu page under the NullState WebGuard menu.
      *
      * @return void
      */
@@ -60,7 +60,7 @@ class NULLSTATESECURITY_Support_Page {
                     <span class="dashicons dashicons-sos text-indigo-600 mr-4" style="font-size:48px;width:48px;height:48px;"></span>
                     <div>
                         <h1 class="text-2xl font-extrabold text-gray-900"><?php esc_html_e( 'Support', 'nullstate-security' ); ?></h1>
-                        <p class="text-sm text-gray-500"><?php esc_html_e( 'Get help with NullState Security™ and explore how we can help you go further.', 'nullstate-security' ); ?></p>
+                        <p class="text-sm text-gray-500"><?php esc_html_e( 'Get help with NullState WebGuard and explore how we can help you go further.', 'nullstate-security' ); ?></p>
                     </div>
                 </div>
 
@@ -82,20 +82,6 @@ class NULLSTATESECURITY_Support_Page {
                         </ul>
                     </div>
 
-                    <div class="bg-white p-6 rounded-lg shadow-xs border border-gray-200">
-                        <h2 class="text-lg font-bold text-gray-900 mb-3"><?php esc_html_e( 'Looking for deeper protection?', 'nullstate-security' ); ?></h2>
-                        <p class="text-sm text-gray-600">
-                            <?php esc_html_e( 'NullState Security offers advanced security solutions, expert support, and enterprise-grade threat intelligence.', 'nullstate-security' ); ?>
-                        </p>
-                        <p class="text-sm text-gray-600 mt-2">
-                            <?php esc_html_e( 'Visit our website to learn how we can help fortify your WordPress environment.', 'nullstate-security' ); ?>
-                        </p>
-                        <p class="mt-4">
-                            <a href="https://nullstatesecurity.net/" target="_blank" rel="noopener" class="inline-flex items-center px-5 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700 transition no-underline">
-                                <?php esc_html_e( 'Learn more at nullstatesecurity.net →', 'nullstate-security' ); ?>
-                            </a>
-                        </p>
-                    </div>
                 </div>
             </div>
         </div>

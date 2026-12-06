@@ -1,5 +1,5 @@
 /**
- * NullState Security™ – Onboarding Wizard interactions.
+ * NullState WebGuard – Onboarding Wizard interactions.
  *
  * Handles multi-step navigation, the progress bar and the step counter.
  * Enqueued only on the wizard page (admin.php?page=nullstatesecurity-onboarding).

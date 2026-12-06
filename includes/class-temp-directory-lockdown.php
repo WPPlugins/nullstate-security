@@ -40,7 +40,7 @@ class NULLSTATESECURITY_Temp_Directory_Lockdown {
                     status_header( 403 );
                     wp_die(
                         'Firewall: Malicious Hex-encoded parameter blocked.',
-                        'NullState Security™',
+                        'NullState WebGuard',
                         array( 'response' => 403 )
                     );
                 }

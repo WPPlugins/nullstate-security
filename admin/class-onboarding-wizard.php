@@ -3,7 +3,7 @@
  * Onboarding wizard.
  *
  * First-run setup wizard for admins: a full-screen, multi-step walkthrough
- * of NullState Security™'s free features with a final step that saves user
+ * of NullState WebGuard's free features with a final step that saves user
  * choices. Triggered once via the `nullstatesecurity_onboarding_redirect` transient which
  * is set on plugin activation and cleared on completion.
  *
@@ -40,7 +40,7 @@ class NULLSTATESECURITY_Onboarding_Wizard {
 	public static function register_page() {
 		add_submenu_page(
 			null,
-			__( 'Welcome to NullState Security™', 'nullstate-security' ),
+			__( 'Welcome to NullState WebGuard', 'nullstate-security' ),
 			__( 'Onboarding', 'nullstate-security' ),
 			'manage_options',
 			'nullstatesecurity-onboarding',
@@ -191,7 +191,7 @@ class NULLSTATESECURITY_Onboarding_Wizard {
 						<!-- Step 1: Welcome -->
 						<div class="nullstatesecurity-ob-panel nullstatesecurity-ob-panel-active px-6 py-8 text-center" data-panel="0">
 							<span class="dashicons dashicons-shield-alt text-indigo-600" style="font-size:64px;width:64px;height:64px;"></span>
-							<h2 class="text-2xl font-extrabold text-gray-900 mt-4"><?php esc_html_e( 'Welcome to NullState Security™', 'nullstate-security' ); ?></h2>
+							<h2 class="text-2xl font-extrabold text-gray-900 mt-4"><?php esc_html_e( 'Welcome to NullState WebGuard', 'nullstate-security' ); ?></h2>
 							<p class="text-sm text-gray-500 mt-3 max-w-md mx-auto">
 								<?php esc_html_e( 'Your all-in-one WordPress security suite. In the next few steps we will show you the core protections that are active right now and help you turn on the optional free monitoring.', 'nullstate-security' ); ?>
 							</p>
@@ -235,7 +235,7 @@ class NULLSTATESECURITY_Onboarding_Wizard {
 									<?php esc_html_e( 'To enable Live Traffic:', 'nullstate-security' ); ?>
 								</p>
 								<ol class="mt-2 text-sm text-gray-600 list-decimal list-inside space-y-1">
-									<li><?php esc_html_e( 'Go to ', 'nullstate-security' ); ?><strong>NullState Security™ → Live Traffic</strong></li>
+									<li><?php esc_html_e( 'Go to ', 'nullstate-security' ); ?><strong>NullState WebGuard → Live Traffic</strong></li>
 									<li><?php esc_html_e( 'Scroll down to the Settings section', 'nullstate-security' ); ?></li>
 									<li><?php esc_html_e( 'Toggle ON the "Enable Live Traffic Monitor" switch', 'nullstate-security' ); ?></li>
 								</ol>
@@ -247,7 +247,7 @@ class NULLSTATESECURITY_Onboarding_Wizard {
 							<span class="dashicons dashicons-yes-alt text-green-500" style="font-size:64px;width:64px;height:64px;"></span>
 							<h2 class="text-2xl font-extrabold text-gray-900 mt-4"><?php esc_html_e( 'You are all set!', 'nullstate-security' ); ?></h2>
 							<p class="text-sm text-gray-500 mt-3 max-w-md mx-auto">
-								<?php esc_html_e( 'NullState Security™ is now protecting your site. Visit the dashboard to see your security score, live charts and quick actions.', 'nullstate-security' ); ?>
+								<?php esc_html_e( 'NullState WebGuard is now protecting your site. Visit the dashboard to see your security score, live charts and quick actions.', 'nullstate-security' ); ?>
 							</p>
 						</div>
 

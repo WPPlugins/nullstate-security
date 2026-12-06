@@ -38,7 +38,7 @@ class NULLSTATESECURITY_Remote_Payload_Interceptor {
             status_header( 403 );
             wp_die(
                 'Firewall: Remote File Inclusion (RFI) to execution chain blocked.',
-                'NullState Security™',
+                'NullState WebGuard',
                 array( 'response' => 403 )
             );
         }

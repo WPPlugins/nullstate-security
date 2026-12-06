@@ -32,7 +32,7 @@ class NULLSTATESECURITY_XOR_Hex_Defender {
                 status_header( 403 );
                 wp_die(
                     'Firewall: Obfuscated XOR/Hex command payload intercepted.',
-                    'NullState Security™',
+                    'NullState WebGuard',
                     array( 'response' => 403 )
                 );
             }
@@ -58,7 +58,7 @@ class NULLSTATESECURITY_XOR_Hex_Defender {
                 status_header( 403 );
                 wp_die(
                     'Firewall: XOR obfuscated payload execution blocked.',
-                    'NullState Security™',
+                    'NullState WebGuard',
                     array( 'response' => 403 )
                 );
             }

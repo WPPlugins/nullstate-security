@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: NullState Security™
- * Description: NullState Security™ – modular security hardening, threat interception, forensic logging, live traffic monitoring, two-factor authentication, and vulnerability scanning for WordPress.
- * Version:     3.4.7
+ * Plugin Name: NullState WebGuard
+ * Description: WordPress security hardening, threat interception, forensic logging, live traffic monitoring, two-factor authentication, and vulnerability scanning.
+ * Version:     3.4.8
  * Author:      NullState Security
  * Author URI:  https://nullstatesecurity.net
  * License:     GPLv2 or later
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define Plugin Constants
-define( 'NULLSTATESECURITY_VERSION', '3.4.7' );
+define( 'NULLSTATESECURITY_VERSION', '3.4.8' );
 define( 'NULLSTATESECURITY_PATH', plugin_dir_path( __FILE__ ) );
 
 // Storage directory (wp-content/uploads/nullstate-security/) for JSON data
@@ -140,6 +140,9 @@ require_once NULLSTATESECURITY_PATH . 'includes/class-2fa.php';
 
 // Vulnerability scanner (free)
 require_once NULLSTATESECURITY_PATH . 'includes/class-vulnerability-scanner.php';
+
+// Optional, explicitly consented installation reporting.
+require_once NULLSTATESECURITY_PATH . 'includes/class-install-reporting.php';
 
 // Live Traffic Monitor
 require_once NULLSTATESECURITY_PATH . 'includes/class-traffic-logger.php';
@@ -487,13 +490,13 @@ add_action( 'plugins_loaded', function() {
     // Onboarding wizard (hidden page, first-run only).
     NULLSTATESECURITY_Onboarding_Wizard::init();
 
-    // Support page (submenu under NullState Security™).
+    // Support page (submenu under NullState WebGuard).
     NULLSTATESECURITY_Support_Page::init();
 
     // Notification center (admin bar bell + dropdown).
     NULLSTATESECURITY_Notification_Center::init();
 
-    // Multisite network settings (Network Admin → NullState Security™).
+    // Multisite network settings (Network Admin → NullState WebGuard).
     NULLSTATESECURITY_Multisite::init();
 });
 

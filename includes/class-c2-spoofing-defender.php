@@ -70,7 +70,7 @@ class NULLSTATESECURITY_C2_Spoofing_Defender {
                 status_header( 403 );
                 wp_die(
                     'Firewall: Malicious C2 payload or Cloudflare spoofing attempt blocked.',
-                    'NullState Security™',
+                    'NullState WebGuard',
                     array( 'response' => 403 )
                 );
             }

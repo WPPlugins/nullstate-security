@@ -2,7 +2,7 @@
 /**
  * Live traffic admin UI.
  *
- * NullState Security™ → Live Traffic: real-time request feed with filters,
+ * NullState WebGuard → Live Traffic: real-time request feed with filters,
  * pagination, IP blocking, request details, statistics and settings.
  *
  * All AJAX endpoints require manage_options + nonce.

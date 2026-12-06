@@ -39,6 +39,6 @@ class NULLSTATESECURITY_User_Agent_Bouncer {
 
     private static function log_and_kill( $event, $details ) {
         status_header( 403 );
-        wp_die( 'Firewall: Access Denied. Malicious scanner detected.', 'NullState Security™', array( 'response' => 403 ) );
+        wp_die( 'Firewall: Access Denied. Malicious scanner detected.', 'NullState WebGuard', array( 'response' => 403 ) );
     }
 }

@@ -50,7 +50,7 @@ class NULLSTATESECURITY_Header_Eval_Shield {
                     status_header( 403 );
                     wp_die(
                         'Firewall: Malicious PHP evaluation detected in HTTP request header.',
-                        'NullState Security™',
+                        'NullState WebGuard',
                         array( 'response' => 403 )
                     );
                 }

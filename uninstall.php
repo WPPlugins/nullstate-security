@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 /**
- * Uninstall handler for NullState Security™.
+ * Uninstall handler for NullState WebGuard.
  * Cleans up all plugin options, transients, user meta, JSON data files and
  * data directories (all nullstatesecurity_* namespaced storage).
  */
@@ -19,6 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
     exit;
 }
+
+// Stop any pending optional installation report when the plugin is removed.
+wp_clear_scheduled_hook( 'nullstatesecurity_send_install_report' );
 
 // ---------------------------------------------------------------------
 // 1. Delete all plugin options from the database (nullstatesecurity_* namespace).

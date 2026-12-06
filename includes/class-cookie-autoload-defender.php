@@ -47,7 +47,7 @@ class NULLSTATESECURITY_Cookie_Autoload_Defender {
             status_header( 403 );
             wp_die(
                 'Firewall: Obfuscated cookie-based execution chain intercepted.',
-                'NullState Security™',
+                'NullState WebGuard',
                 array( 'response' => 403 )
             );
         }

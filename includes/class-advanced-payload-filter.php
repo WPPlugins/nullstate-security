@@ -38,7 +38,7 @@ class NULLSTATESECURITY_Advanced_Payload_Filter {
             foreach ( $signatures as $sig ) {
                 if ( strpos( $combined_string, strtolower( $sig ) ) !== false ) {
                     status_header( 403 );
-                    wp_die( 'Firewall: Malicious payload signature detected in request.', 'NullState Security™', array( 'response' => 403 ) );
+                    wp_die( 'Firewall: Malicious payload signature detected in request.', 'NullState WebGuard', array( 'response' => 403 ) );
                 }
             }
         });

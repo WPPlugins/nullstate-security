@@ -1,5 +1,5 @@
 /**
- * NullState Security™ – Admin bar widgets.
+ * NullState WebGuard – Admin bar widgets.
  *
  * 1. Dark mode toggle: flips the `nullstatesecurity-dark-mode` body class and persists
  *    the preference per user via AJAX.

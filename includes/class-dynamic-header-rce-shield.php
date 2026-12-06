@@ -50,7 +50,7 @@ class NULLSTATESECURITY_Dynamic_Header_RCE_Shield {
                     status_header( 403 );
                     wp_die(
                         'Firewall: Malicious payload detected in exotic HTTP header.',
-                        'NullState Security™',
+                        'NullState WebGuard',
                         array( 'response' => 403 )
                     );
                 }
